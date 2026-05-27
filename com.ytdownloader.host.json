@@ -1,0 +1,9 @@
+{
+  "name": "com.ytdownloader.host",
+  "description": "YT Downloader Native Host",
+  "path": "path\\to\\yt_dlp_wrapper.bat",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://[extension ID find in the "manage extensions button in browser"/]"
+  ]
+}

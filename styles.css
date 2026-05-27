@@ -1,0 +1,294 @@
+/* YT Downloader v2 - Injected Styles */
+
+#ytdl-widget {
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  /* Reset any YouTube styles bleeding in */
+  all: initial;
+  font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* ── Inline mode (regular videos) ── */
+#ytdl-widget.ytdl-inline-mode {
+  display: block;
+  padding: 8px 0 4px 0;
+  position: relative;
+  z-index: 100;
+}
+
+/* ── Shorts mode (floating near bottom) ── */
+#ytdl-widget.ytdl-shorts-mode {
+  position: fixed;
+  bottom: 100px;
+  right: 90px;
+  z-index: 9999999;
+}
+
+/* ── Trigger Button ── */
+.ytdl-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 16px 8px 12px;
+  background: #ff0000;
+  color: #fff;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 10px rgba(255,0,0,0.4);
+  transition: background 0.15s, transform 0.15s, box-shadow 0.15s;
+  white-space: nowrap;
+  position: relative;
+  z-index: 2;
+  margin-left: 0;
+}
+
+.ytdl-trigger svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.ytdl-trigger:hover {
+  background: #cc0000;
+  transform: scale(1.04);
+  box-shadow: 0 4px 16px rgba(255,0,0,0.5);
+}
+
+.ytdl-trigger.active {
+  background: #1a1a1a;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+
+/* ── Panel ── */
+.ytdl-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: 300px;
+  background: #181818;
+  border: 1px solid #2e2e2e;
+  border-radius: 14px;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.7);
+  opacity: 0;
+  transform: translateY(-8px) scale(0.97);
+  transform-origin: top left;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34,1.4,0.64,1);
+  z-index: 99999;
+  overflow: hidden;
+}
+
+.ytdl-panel.ytdl-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+/* For shorts mode, panel opens upward */
+.ytdl-shorts-mode .ytdl-panel {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: auto;
+  right: 0;
+  transform-origin: bottom right;
+  transform: translateY(8px) scale(0.97);
+}
+
+.ytdl-shorts-mode .ytdl-panel.ytdl-open {
+  transform: translateY(0) scale(1);
+}
+
+/* Panel Header */
+.ytdl-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 10px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.ytdl-panel-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.01em;
+}
+
+.ytdl-close {
+  background: #2a2a2a;
+  border: none;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+  color: #888;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s;
+  padding: 0;
+}
+
+.ytdl-close:hover { background: #3a3a3a; color: #fff; }
+
+/* Format Tabs */
+.ytdl-format-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.ytdl-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 10px;
+  background: #242424;
+  border: 1.5px solid #313131;
+  border-radius: 8px;
+  color: #888;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.ytdl-tab svg { width: 13px; height: 13px; flex-shrink: 0; }
+
+.ytdl-tab:hover { background: #2c2c2c; color: #ddd; }
+
+.ytdl-tab.active {
+  background: #ff0000;
+  border-color: #ff0000;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(255,0,0,0.3);
+}
+
+/* Options */
+.ytdl-options {
+  padding: 10px 12px;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.ytdl-hidden { display: none !important; }
+
+.ytdl-option-group { margin-bottom: 9px; }
+.ytdl-option-group:last-child { margin-bottom: 0; }
+
+.ytdl-option-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  color: #555;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 6px;
+}
+
+/* Chips */
+.ytdl-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.ytdl-chip {
+  padding: 4px 10px;
+  background: #242424;
+  border: 1.5px solid #313131;
+  border-radius: 16px;
+  color: #999;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.12s;
+  white-space: nowrap;
+}
+
+.ytdl-chip:hover { background: #2c2c2c; color: #ddd; border-color: #444; }
+
+.ytdl-chip.active {
+  background: rgba(255,0,0,0.13);
+  border-color: #ff0000;
+  color: #ff4444;
+}
+
+/* Actions */
+.ytdl-actions {
+  padding: 10px 12px;
+  display: flex;
+  gap: 7px;
+}
+
+.ytdl-btn-download,
+.ytdl-btn-cobalt {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+  white-space: nowrap;
+}
+
+.ytdl-btn-download svg,
+.ytdl-btn-cobalt svg { width: 14px; height: 14px; flex-shrink: 0; }
+
+.ytdl-btn-download {
+  background: #ff0000;
+  color: #fff;
+  box-shadow: 0 2px 10px rgba(255,0,0,0.3);
+}
+
+.ytdl-btn-download:hover:not(:disabled) {
+  background: #cc0000;
+  transform: translateY(-1px);
+}
+
+.ytdl-btn-download:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ytdl-btn-cobalt {
+  background: #242424;
+  border: 1.5px solid #313131;
+  color: #bbb;
+}
+
+.ytdl-btn-cobalt:hover {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+/* Status */
+.ytdl-status {
+  font-size: 11.5px;
+  text-align: center;
+  padding: 0 12px;
+  min-height: 0;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s, padding 0.2s;
+  color: #aaa;
+}
+
+.ytdl-status:not(:empty) {
+  max-height: 60px;
+  padding: 8px 12px 10px;
+}
+
+.ytdl-status-loading { color: #aaa; }
+.ytdl-status-ok { color: #4ade80; }
+.ytdl-status-err { color: #f87171; }
