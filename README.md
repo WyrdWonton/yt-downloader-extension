@@ -6,8 +6,6 @@ A Chromium-based browser extension that allows you to download YouTube videos an
 * **Local Processing:** All downloads are handled directly on your machine.
 * **Format Selection:** Choose between MP4 (Video) and MP3 (Audio).
 * **Customization:** Select specific video resolutions, maximum framerates, and audio bitrates.
-* **Native Messaging Integration:**  communication between the browser extension and the local filesystem.
-* **Logging:** error logging for local debugging.
 
 ## Prerequisites
 
@@ -23,7 +21,7 @@ Because this extension interacts with your local file system, installation requi
 Clone this repository to a permanent location on your hard drive. Do not move the folder after completing the setup, as the registry keys rely on absolute paths.
 
 ```bash
-git clone [https://github.com/WyrdWonton/yt-downloader-extension.git](https://github.com/WyrdWonton/yt-downloader-extension.git)
+git clone https://github.com/WyrdWonton/yt-downloader-extension.git
 ```
 
 ### Step 2: Download yt-dlp
